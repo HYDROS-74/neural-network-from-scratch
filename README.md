@@ -16,6 +16,10 @@ Phase 1: The maths behid neural network
 
 1b: Activation functions (ReLU, softmax).
 
+- ReLU is a good function to increase the Output rather than a sigmoid function, this is because any negative value is smudged to zero unlike sigmoid function.
+- z = [-2.0, -0.5, 0.0, 1.5, 3.0]
+  relu(z) = [ 0.0, 0.0, 0.0, 1.5, 3.0]
+
 1c: The loss: how wrong is the network?
 
 1d: Gradient descent: how a network learns.
