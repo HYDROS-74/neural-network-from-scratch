@@ -16,4 +16,4 @@ Z = [[4, -1], [0, 1]] + [0.5, -1]
 
 - so numpy and real matrix addition is different in the above case.
 
-Z = [[4.5, -0.5], [-1, 0.]]
+Z = [[4.5, -2], [0.5, 0.]]
