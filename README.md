@@ -7,3 +7,5 @@ A neural network built using only NumPy, trained to recognise handwritten digits
 - Matplotlib (plots)
 
 🚧 Work in progress.
+
+Made by HYDROS-74
