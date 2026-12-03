@@ -55,10 +55,11 @@ suppose if the value in the array was 2000, which when raised for e , it would b
 
 - So a way to solve this is to reduce its value by shifting its value i.e array - array.max().
 
-`big = np.array([1000.0, 1001.0, 1002.0])
+````big = np.array([1000.0, 1001.0, 1002.0])
 np.exp(big) / np.exp(big).sum()
 shifted = big - big.max()
 shifted
-np.exp(shifted) / np.exp(shifted).sum()`
+np.exp(shifted) / np.exp(shifted).sum()```
 
 so shifted = [-2, -1, 0] and will have the same probabilities as saftmax(1,2,3)
+````
