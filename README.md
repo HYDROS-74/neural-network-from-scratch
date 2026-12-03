@@ -18,6 +18,8 @@ Phase 1: The maths behid neural network
 
 1e: Backpropagation formulas.
 
+Phase 2: The code in pyhton for the network.
+
 🚧 Work in progress.
 
 Made by HYDROS-74

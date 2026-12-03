@@ -55,11 +55,36 @@ suppose if the value in the array was 2000, which when raised for e , it would b
 
 - So a way to solve this is to reduce its value by shifting its value i.e array - array.max().
 
-````big = np.array([1000.0, 1001.0, 1002.0])
-np.exp(big) / np.exp(big).sum()
-shifted = big - big.max()
-shifted
-np.exp(shifted) / np.exp(shifted).sum()```
+`big = np.array([1000.0, 1001.0, 1002.0])
+    np.exp(big) / np.exp(big).sum()
+    shifted = big - big.max()
+    shifted
+    np.exp(shifted) / np.exp(shifted).sum()`
 
 so shifted = [-2, -1, 0] and will have the same probabilities as saftmax(1,2,3)
-````
+
+# To calculate the cost from the probabilties using Cross-Entropy loss.
+
+After learning the softmax function , we are at the final batch output. Here the probabilities are found and the backpropagation is used to derive the desirable output.
+
+So we now know which is the undesirable output, but how will the computer know that, so therefore a cost is introduced. Where if it gets a high cost, it is punished and vice versa.
+
+To reduce the cost a simple formula consisting of logarithms is used.
+L = −log(p_correct)
+Then the mean is calculated by;
+L = mean( −log(p_correct for each example) )
+
+## Worked example
+
+p=[[0.1, 0.2, 0.7], [0.3, 0.6, 0.1]]
+y = [2, 0]
+
+Here the probabilties are already given to us, now we need to figure it out.
+
+Then to choose the probabilities from p, you need to look at the row one and choose the p[2](the 2 comes from `y` ) element , which is 0.7.
+So the next element is in the next row and the next value is p[0](o comes from `y` again) element is 0.3 .
+
+Suppose we hass more y vals, then the rows of `p` shld match the columns of `Y`
+
+So now we got the vals and now using -ln on each of them we get [0.2566749...] and [1.203972...], then we find the avg. of them .
+L = (0.357 + 1.204)/2 = 0.780
