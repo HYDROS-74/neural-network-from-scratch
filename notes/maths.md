@@ -89,7 +89,7 @@ L = mean( −log(p_correct for each example) )
 
 ### Worked example
 
-p=[[0.1, 0.2, 0.7], [0.3, 0.6, 0.1]]
+p= [[0.1, 0.2, 0.7], [0.3, 0.6, 0.1]]
 y = [2, 0]
 
 Here the probabilties are already given to us, now we need to figure it out.
@@ -103,3 +103,56 @@ Suppose we have more y values: the number of rows of `p` must equal the length o
 
 So now we got the vals and now using -ln on each of them we get [0.3567...] and [1.203972...], then we find the avg. of them .
 L = (0.357 + 1.204)/2 = 0.780
+
+# Backprop section
+
+This is the section where we tune the network to get desirable values.It is mainly focused on the calculus part and chain-rule from differentiation.
+
+FORWARD ──────────────────────────────────────────────────────────▶
+
+X ──Dense₁──▶ Z₁ ──ReLU──▶ A₁ ──Dense₂──▶ Z₂ ──softmax+loss──▶ L
+(W₁,b₁) (W₂,b₂)
+
+◀────────────────────────────────────────────────────────── BACKWARD
+dW₁,db₁ dZ₁ dA₁ dW₂,db₂ dZ₂
+
+We need to adjust the weight and biases in this section, also the main goal is to find the best way to minimise the loss and its done by finding the local miniama, Hence, calculus is very important here.
+
+Steps:
+
+- Step1: To find the rate of change of Loss(L) wrt to X. So dL/dX .
+- Step2: We cannot directly tell the rate of change of L wrt to X , but we can first find dL/dZ<sub>2</sub> and this too is unavailable, then we find dZ<sub>2</sub>/dA<sub>1</sub> (also not know) and we repeat this process till we get dZ<sub>1</sub>/X.
+
+As you can dL/dX = dL/dZ<sub>2</sub> _ dz<sub>2</sub>/dA<sub>1</sub> _ dA<sub>1</sub>/dZ<sub>1</sub> \* dZ<sub>1</sub>/dX.
+This more or like resembles the chain rule.
+
+The how do we find the diffrential of these formula or steps, this is where the formula from the beginning or to calculate the activation, softmax and other come in.
+
+The stepsto solve the chain rule is this.
+
+Step 1 : Starting at loss
+= (P - Y) / n [We have done this in a worked example above, pls check it again].
+
+Step 2 : We got dZ<sub>2</sub> , now we have to find the gradients of dense2 weights andd bias
+dW<sub>2</sub> = A.T @
+db<sub>2</sub> = dZ<sub>2</sub>.sum(axis=0)
+The method axis sums all the values per column and squishes it to a 1D array.
+
+Step 3 : After getting the bias and weight pass the blame(gradients)
+= dZ<sub>1</sub> @ w<sub>2</sub>.T
+
+Step 4 : This is the ReLU gate
+= dA<sub>1</sub> \* (Z<sub>1</sub> > 0)
+We now that ReLU returns the value as it is , if its positive else 0 in case it negative.
+Note that the symbol is multiplication and not matrix multiplication.
+
+Step 5 : Again find the gradients of dense<sub>1</sub> weights and bias
+dW<sub>1</sub> = X.T @
+db<sub>1</sub> = dZ<sub>1</sub>.sum(axis=0)
+same a s find the before bias and weights
+
+Step 6 : Final steps to update the weights and bias
+
+W = W - lr \* dW [lr is learning rate and its usually kept low because the rate of change can be very high most of the times]
+
+b = b - lr \* db
