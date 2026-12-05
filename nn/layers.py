@@ -13,6 +13,6 @@ class Dense:
     
     def backward(self, dZ):
         self.dW = self.X.T @ dZ  # have the same shape
-        self.db = dZ.sum(axis=0) # additon along the rows
+        self.db = dZ.sum(axis=0, keepdims=True) # additon along the columns
         return dZ @ self.W.T
     
