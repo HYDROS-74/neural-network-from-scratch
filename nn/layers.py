@@ -11,4 +11,8 @@ class Dense:
         self.X = X
         return X @ self.W + self.b
     
-        
+    def backward(self, dZ):
+        self.dW = self.X.T @ dZ  # have the same shape
+        self.db = dZ.sum(axis=0) # additon along the rows
+        return dZ @ self.W.T
+    
