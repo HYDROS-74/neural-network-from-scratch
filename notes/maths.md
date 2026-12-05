@@ -26,12 +26,12 @@ First the multiplication. Each answer = a row of X times a column of W, multipli
 - row 1, column 0: 0·1 + 1·0 + 0·1 = 0
 - row 1, column 1: 0·0 + 1·1 + 0·(−1) = 1
 
-Z = [[4, -1], [0, 1]] + [0.5, -1]
+Z =  [ [4, -1], [0, 1] ] + [0.5, -1]
 
 - In normal maths you can't add a (2, 2) matrix and a list of 2 numbers, but NumPy can.
 - `b` has one value per neuron (per column), so NumPy adds the whole `[0.5, -1]` to every row. This is called **broadcasting** (NumPy quietly copies the smaller array so the shapes match).
 
-Z = [[4.5, -2], [0.5, 0]]
+Z = [ [4.5, -2], [0.5, 0] ]
 
 ## The functions used for the neurons
 
@@ -195,7 +195,7 @@ Why: each step only knows its own small slope. Multiplying them together gives t
 dZ₂ = (P − Y) / n
 
 - `P` = the softmax probabilities, `n` = number of examples in the batch.
-- `Y` = the correct answers written as **one-hot** rows: all 0s except a 1 at the correct class. For y = [2, 0] with 3 classes, Y = [[0, 0, 1], [1, 0, 0]].
+- `Y` = the correct answers written as **one-hot** rows: all 0s except a 1 at the correct class. For y = [2, 0] with 3 classes, Y = [ [0, 0, 1], [1, 0, 0] ].
 - Example (one example, so n = 1): P = [0.1, 0.2, 0.7], correct class 2, so Y = [0, 0, 1] and dZ₂ = [0.1, 0.2, −0.3].
 - Why: the wrong classes get a positive gradient (push their scores down), the right class gets a negative one (push its score up). Dividing by n is because the loss was a mean.
 - The softmax and loss slopes combine and simplify to just P − Y, which is why we do them together.
@@ -259,11 +259,11 @@ W  = [[1, 0], [0, 1], [1, -1]]    # shape (3, 2)
 dZ = [[0.1, -0.1], [0.2, 0.3]]    # shape (2, 2), the gradient arriving from above
 ```
 
-| gradient | formula | result | shape |
-|----------|---------|--------|-------|
-| dW | X.T @ dZ | [[0.1, -0.1], [0.4, 0.1], [0.3, -0.3]] | (3, 2), same as W |
-| db | dZ.sum(axis=0) | [0.3, 0.2] | (2,), same as b |
-| dX | dZ @ W.T | [[0.1, -0.1, 0.2], [0.2, 0.3, -0.1]] | (2, 3), same as X |
+| gradient | formula        | result                                   | shape             |
+| -------- | -------------- | ---------------------------------------- | ----------------- |
+| dW       | X.T @ dZ       | [ [0.1, -0.1], [0.4, 0.1], [0.3, -0.3] ] | (3, 2), same as W |
+| db       | dZ.sum(axis=0) | [ 0.3, 0.2 ]                             | (2,), same as b   |
+| dX       | dZ @ W.T       | [ [0.1, -0.1, 0.2], [0.2, 0.3, -0.1] ]   | (2, 3), same as X |
 
 Example for one entry: dW[1, 0] = 2·0.1 + 1·0.2 = 0.4 (column 1 of X times column 0 of dZ).
 
