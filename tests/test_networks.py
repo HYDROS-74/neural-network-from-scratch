@@ -23,3 +23,11 @@ def test_one_step_lowers_loss():
     net.step(lr=0.1)
     after = net.loss.forward(net.forward(X), y)
     assert after < before
+
+def test_xor_soved():
+    net = make_net()
+    for _ in range(2000):
+        net.loss.forward(net.forward(X), y)
+        net.backward()
+        net.step(lr=0.1)
+    assert (net.predict(X) == y).all()
